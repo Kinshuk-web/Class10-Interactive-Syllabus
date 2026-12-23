@@ -471,6 +471,112 @@ html[data-theme="dark"] .sx-tagx.acc{color:var(--acc)}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+/* ============================================================
+   V2 LAYOUT — full width, no sidebar, collapsible topics
+   ============================================================ */
+.sx-shell{display:block}
+.sx-side{display:none !important}
+.sx-main{width:100%;padding:0 0 4rem}
+.sx-page{width:min(100%,1180px);margin:0 auto;padding:0 28px}
+
+/* top bar */
+.sx-brandmark{display:flex;align-items:center;gap:9px;text-decoration:none;border:0;flex:0 0 auto}
+.sx-brand-dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,var(--acc),var(--acc-2));font-family:var(--serif);font-size:15px;font-weight:700}
+.sx-brand-name{font-size:13px;font-weight:650;color:var(--ink);letter-spacing:.01em}
+.sx-contents-btn{display:inline-flex;align-items:center;gap:7px}
+.sx-contents-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sx-cv{transition:transform .2s;font-size:11px}
+.sx-contents-btn.on .sx-cv{transform:rotate(180deg)}
+
+/* contents menu */
+.sx-contents{position:absolute;right:18px;top:58px;width:min(430px,calc(100vw - 36px));max-height:min(72vh,620px);overflow:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);z-index:60;padding:16px 18px;animation:fadeUp .18s ease-out}
+.sx-contents-h{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink4);margin:0 0 8px}
+.sx-contents-list{list-style:none;margin:0 0 18px;padding:0}
+.sx-contents-list a{display:flex;gap:10px;align-items:baseline;padding:7px 9px;border-radius:8px;border:0;font-size:13.4px;color:var(--ink2)}
+.sx-contents-list a:hover{background:var(--acc-soft);color:var(--acc-ink)}
+.sx-contents-list .no{font-family:var(--mono);font-size:10.5px;color:var(--ink4);flex:0 0 34px}
+.sx-contents-chapters{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.sx-contents-chapters a{display:flex;gap:8px;padding:5px 8px;border-radius:7px;border:0;font-size:12.2px;color:var(--ink2);line-height:1.3}
+.sx-contents-chapters a:hover{background:var(--surface2);color:var(--ink)}
+.sx-contents-chapters a.on{background:var(--acc);color:#fff;font-weight:600}
+.sx-contents-chapters .no{font-family:var(--mono);font-size:10px;color:var(--ink4);flex:0 0 18px}
+.sx-contents-chapters a.on .no{color:rgba(255,255,255,.75)}
+
+/* collapsible topic */
+.sx-topic{border-bottom:1px solid var(--line);scroll-margin-top:78px}
+.sx-topic-head{width:100%;display:flex;align-items:flex-start;gap:16px;padding:30px 0 16px;background:none;border:0;text-align:left;cursor:pointer}
+.sx-topic-head:hover .sx-topic-title h2{color:var(--acc)}
+.sx-topic-no{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--acc);background:var(--acc-soft);
+  padding:4px 9px;border-radius:6px;margin-top:8px;flex:0 0 auto;letter-spacing:-.02em}
+.sx-topic-title{flex:1;min-width:0}
+.sx-topic-title h2{font-size:clamp(24px,2.7vw,33px);letter-spacing:-.022em;transition:color .15s;line-height:1.16}
+.sx-topic-core{display:block;margin-top:9px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink3)}
+.sx-topic-cv{color:var(--ink4);font-size:14px;transition:transform .25s;flex:0 0 auto;margin-top:10px}
+.sx-topic.open .sx-topic-cv{transform:rotate(180deg)}
+.sx-topic-body{display:none;padding:0 0 8px}
+.sx-topic.open .sx-topic-body{display:block}
+.sx-topic-body > *:first-child{margin-top:0}
+
+/* diagram hotspots — no plus icons, the diagram itself is the control */
+.sx-hot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;
+  border:0;background:transparent;padding:0;cursor:pointer;z-index:2}
+.sx-hot-dot{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent);opacity:.8;transition:transform .18s,opacity .18s}
+.sx-hot:hover .sx-hot-dot,.sx-hot:focus-visible .sx-hot-dot{opacity:1;transform:scale(1.35)}
+.sx-hot.on .sx-hot-dot{background:#fff;opacity:1;box-shadow:0 0 0 4px var(--acc)}
+.sx-hot-ring{position:absolute;inset:3px;border-radius:50%;border:1.4px solid var(--acc);opacity:0;animation:sxping 2.8s ease-out infinite}
+.sx-hot:hover .sx-hot-ring{opacity:.8;animation:none}
+@keyframes sxping{0%{transform:scale(.55);opacity:.75}70%{transform:scale(1.3);opacity:0}100%{opacity:0}}
+
+/* figure becomes two columns: diagram + its explanation */
+.sx-fig-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr)}
+.sx-fig-canvas{padding:10px 12px 4px}
+.sx-fig-side{border-left:1px solid var(--line);padding:14px 16px;background:var(--surface2);display:flex;flex-direction:column;gap:12px}
+.sx-fig-side .sx-tabs{padding:0;border-top:0;background:none}
+.sx-fig-detail .pt{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.sx-fig-detail .pm{font-size:13.8px;line-height:1.55;color:var(--ink2)}
+.sx-fig-detail.has .pt{color:var(--acc)}
+.sx-fig-detail{animation:fadeUp .2s ease-out}
+
+/* nested question sub-section */
+.sx-qpanel{margin:30px 0 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.sx-qpanel-head{width:100%;display:flex;align-items:center;gap:12px;padding:15px 18px;background:var(--surface2);border:0;text-align:left;cursor:pointer}
+.sx-qpanel-head:hover{background:var(--acc-soft)}
+.sx-qpanel-k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink3)}
+.sx-qpanel-head:hover .sx-qpanel-k{color:var(--acc-ink)}
+.sx-qpanel-n{margin-left:auto;font-family:var(--mono);font-size:12px;background:var(--acc);color:#fff;padding:2px 10px;border-radius:99px}
+.sx-qpanel.open .sx-topic-cv{transform:rotate(180deg)}
+.sx-qpanel-body{padding:4px 16px 16px}
+.sx-qpanel-body .sx-quiz,.sx-qpanel-body .sx-ans-item:first-child{margin-top:16px}
+
+@media (max-width:900px){
+  .sx-fig-grid{grid-template-columns:1fr}
+  .sx-fig-side{border-left:0;border-top:1px solid var(--line)}
+  .sx-page{padding:0 18px}
+  .sx-contents{right:12px;left:12px;width:auto}
+  .sx-contents-chapters{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .sx-brand-name,.sx-topbar .crumb{display:none}
+  .sx-search{display:none}
+  .sx-topic-head{gap:11px;padding:22px 0 12px}
+}
+@media print{
+  .sx-topic-body{display:block !important}
+  .sx-contents,.sx-topbar,.sx-scrim{display:none !important}
+  .sx-page{width:100%;padding:0}
+  .sx-hot{display:none}
+}
+
+/* reading measure: prose stays comfortable, figures and labs use the full width */
+.sx-topic-body > *{max-width:960px}
+.sx-topic-body > .sx-fig,
+.sx-topic-body > .sx-sim,
+.sx-topic-body > .sx-qpanel{max-width:none}
+.sx-hero .promise{max-width:900px}
+
 /* ---------- per-chapter themes ---------- */
 html[data-chapter="chem1"]{--acc:#c2410c;--acc-2:#ea580c;--acc-soft:#fdeee3;--acc-ink:#8a3d05;--bg:#fbf8f4}
 html[data-theme="dark"][data-chapter="chem1"]{--acc:#ff9d6b;--acc-soft:rgba(255,157,107,.14);--acc-ink:#ff9d6b;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
@@ -1213,122 +1319,37 @@ const Ic = {
   }))
 };
 
-/* ---------------- Sidebar ---------------- */
-function Sidebar({
-  chapter,
-  sections,
-  active,
-  open,
-  onClose,
-  progress
-}) {
-  const QB = window.SX_QBANK || null;
-  const subjects = [{
-    label: 'Chemistry',
-    items: CHAPTERS.filter(c => c.subject === 'chemistry')
-  }, {
-    label: 'Biology',
-    items: CHAPTERS.filter(c => c.subject === 'biology')
-  }, {
-    label: 'Physics',
-    items: CHAPTERS.filter(c => c.subject === 'physics')
-  }];
-  return /*#__PURE__*/React.createElement("aside", {
-    className: cx('sx-side', open && 'open')
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-brand"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-brand-mark"
-  }, "S"), /*#__PURE__*/React.createElement("div", {
-    className: "sx-brand-txt"
-  }, /*#__PURE__*/React.createElement("b", null, "Class 10 Science"), /*#__PURE__*/React.createElement("span", null, "Interactive textbook"))), /*#__PURE__*/React.createElement("div", {
-    className: "sx-progress-box"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "row"
-  }, /*#__PURE__*/React.createElement("span", null, "Chapter progress"), /*#__PURE__*/React.createElement("span", null, progress, "%")), /*#__PURE__*/React.createElement("div", {
-    className: "sx-bar"
-  }, /*#__PURE__*/React.createElement("i", {
-    style: {
-      width: progress + '%'
-    }
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-group"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-label"
-  }, "In this chapter"), /*#__PURE__*/React.createElement("div", {
-    className: "sx-toc"
-  }, sections.map(s => /*#__PURE__*/React.createElement("a", {
-    key: s.id,
-    href: '#' + s.id,
-    className: cx(active === s.id && 'on'),
-    onClick: onClose
-  }, s.no ? s.no + ' ' : '', s.title)), chapter.labs && chapter.labs.length > 0 && /*#__PURE__*/React.createElement("a", {
-    href: "#labs",
-    onClick: onClose
-  }, "Virtual labs"), /*#__PURE__*/React.createElement("a", {
-    href: "#quiz",
-    onClick: onClose
-  }, "Mastery quiz"), QB && QB.important && QB.important.length > 0 && /*#__PURE__*/React.createElement("a", {
-    href: "#important",
-    onClick: onClose
-  }, "Important questions"), QB && QB.pyq && QB.pyq.length > 0 && /*#__PURE__*/React.createElement("a", {
-    href: "#pyq",
-    onClick: onClose
-  }, "Previous years\u2019 questions"), QB && QB.ncert && QB.ncert.length > 0 && /*#__PURE__*/React.createElement("a", {
-    href: "#ncert",
-    onClick: onClose
-  }, "NCERT solutions"), /*#__PURE__*/React.createElement("a", {
-    href: "#answers",
-    onClick: onClose
-  }, "Exam answer bank"))), subjects.map(g => /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-group",
-    key: g.label
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-label"
-  }, g.label), g.items.map(c => /*#__PURE__*/React.createElement("a", {
-    key: c.id,
-    className: "sx-navlink",
-    href: c.file,
-    "aria-current": c.id === chapter.id ? 'page' : undefined
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-navno"
-  }, String(c.no).padStart(2, '0')), /*#__PURE__*/React.createElement("span", null, c.title))))), /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-group"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-label"
-  }, "Tools"), /*#__PURE__*/React.createElement("a", {
-    className: "sx-navlink",
-    href: "Class10_Science_Revision_Kit.html"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-navno"
-  }, "\u21BA"), /*#__PURE__*/React.createElement("span", null, "Revision Kit")), /*#__PURE__*/React.createElement("a", {
-    className: "sx-navlink",
-    href: "periodic table.html"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-navno"
-  }, "\u269B"), /*#__PURE__*/React.createElement("span", null, "Periodic Table"))), /*#__PURE__*/React.createElement("div", {
-    className: "sx-side-foot"
-  }, "Aligned to NCERT 2026\u201327 \xB7 CBSE board + competitive + first-year university depth."));
-}
-
-/* ---------------- Topbar ---------------- */
+/* ---------------- Topbar + contents menu ---------------- */
 function TopBar({
   chapter,
-  onMenu,
-  query,
-  setQuery,
+  sections,
   theme,
   setTheme,
   font,
-  setFont
+  setFont,
+  menu,
+  setMenu,
+  query,
+  setQuery,
+  extra
 }) {
   return /*#__PURE__*/React.createElement("div", {
     className: "sx-topbar"
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "sx-iconbtn sx-burger",
-    onClick: onMenu,
-    "aria-label": "Contents"
-  }, Ic.menu), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "sx-brandmark",
+    href: "#",
+    onClick: e => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "sx-brand-dot"
+  }, "S"), /*#__PURE__*/React.createElement("span", {
+    className: "sx-brand-name"
+  }, "Class 10 Science")), /*#__PURE__*/React.createElement("div", {
     className: "crumb"
   }, /*#__PURE__*/React.createElement("b", null, "Ch ", chapter.no), " \xB7 ", chapter.title), /*#__PURE__*/React.createElement("div", {
     className: "spacer"
@@ -1337,9 +1358,15 @@ function TopBar({
   }, Ic.search, /*#__PURE__*/React.createElement("input", {
     value: query,
     onChange: e => setQuery(e.target.value),
-    placeholder: "Find a section\u2026",
+    placeholder: "Search this chapter\u2026",
     "aria-label": "Search sections"
   })), /*#__PURE__*/React.createElement("button", {
+    className: cx('sx-btn', 'sm', 'sx-contents-btn', menu && 'on'),
+    onClick: () => setMenu(!menu),
+    "aria-expanded": menu
+  }, "Contents ", /*#__PURE__*/React.createElement("span", {
+    className: "sx-cv"
+  }, "\u25BE")), /*#__PURE__*/React.createElement("button", {
     className: "sx-iconbtn",
     onClick: () => setFont(font === 'lg' ? 'sm' : font === 'sm' ? 'md' : 'lg'),
     title: "Text size",
@@ -1354,12 +1381,72 @@ function TopBar({
     onClick: () => window.print(),
     title: "Print / save as PDF",
     "aria-label": "Print"
-  }, Ic.print));
+  }, Ic.print), menu && /*#__PURE__*/React.createElement(ContentsMenu, {
+    chapter: chapter,
+    sections: sections,
+    onJump: () => setMenu(false),
+    extra: extra
+  }));
+}
+function ContentsMenu({
+  chapter,
+  sections,
+  onJump,
+  extra
+}) {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "sx-scrim",
+    onClick: onJump
+  }), /*#__PURE__*/React.createElement("nav", {
+    className: "sx-contents",
+    "aria-label": "Chapter contents"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "sx-contents-h"
+  }, "In this chapter"), /*#__PURE__*/React.createElement("ol", {
+    className: "sx-contents-list"
+  }, sections.map(s => /*#__PURE__*/React.createElement("li", {
+    key: s.id
+  }, /*#__PURE__*/React.createElement("a", {
+    href: '#' + s.id,
+    onClick: onJump
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "no"
+  }, s.no), /*#__PURE__*/React.createElement("span", {
+    className: "tt"
+  }, s.title)))), extra && extra.map(e => /*#__PURE__*/React.createElement("li", {
+    key: e.id
+  }, /*#__PURE__*/React.createElement("a", {
+    href: '#' + e.id,
+    onClick: onJump
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "no"
+  }, "\xB7"), /*#__PURE__*/React.createElement("span", {
+    className: "tt"
+  }, e.title))))), /*#__PURE__*/React.createElement("div", {
+    className: "sx-contents-h"
+  }, "All chapters"), /*#__PURE__*/React.createElement("div", {
+    className: "sx-contents-chapters"
+  }, CHAPTERS.map(ch => /*#__PURE__*/React.createElement("a", {
+    key: ch.id,
+    href: ch.file,
+    className: cx(ch.id === chapter.id && 'on')
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "no"
+  }, String(ch.no).padStart(2, '0')), ch.title)), /*#__PURE__*/React.createElement("a", {
+    href: "Class10_Science_Revision_Kit.html"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "no"
+  }, "\u21BA"), "Revision Kit"), /*#__PURE__*/React.createElement("a", {
+    href: "periodic table.html"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "no"
+  }, "\u269B"), "Periodic Table"))));
 }
 
 /* ---------------- Hero ---------------- */
 function Hero({
-  c
+  c,
+  qcount
 }) {
   return /*#__PURE__*/React.createElement("header", {
     className: "sx-hero"
@@ -1375,7 +1462,7 @@ function Hero({
     className: "sx-chip"
   }, /*#__PURE__*/React.createElement("b", null, c.weight), " board weight"), /*#__PURE__*/React.createElement("span", {
     className: "sx-chip acc"
-  }, c.sections.length, " sections \xB7 ", c.labs ? c.labs.length : 0, " labs \xB7 ", c.quiz ? c.quiz.length : 0, " questions")), c.outcomes && /*#__PURE__*/React.createElement("div", {
+  }, c.sections.length, " topics \xB7 ", c.labs ? c.labs.length : 0, " labs \xB7 ", qcount, " questions")), c.outcomes && /*#__PURE__*/React.createElement("div", {
     className: "sx-outcomes"
   }, /*#__PURE__*/React.createElement("div", {
     className: "h"
@@ -1480,7 +1567,7 @@ function ConceptMap({
   }, /*#__PURE__*/React.createElement("b", null, "Concept map."), " ", note || 'Click any box to jump to that section.'));
 }
 
-/* ---------------- Figure (interactive SVG + hotspots) ---------------- */
+/* ---------------- Figure: tap the diagram itself ---------------- */
 function Figure({
   fig
 }) {
@@ -1498,38 +1585,36 @@ function Figure({
   return /*#__PURE__*/React.createElement("figure", {
     className: "sx-fig"
   }, /*#__PURE__*/React.createElement("div", {
+    className: "sx-fig-grid"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "sx-fig-canvas",
     style: {
       position: 'relative'
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "sx-fig-svg",
     dangerouslySetInnerHTML: {
       __html: tab.svg
     }
-  }), parts.map(p => /*#__PURE__*/React.createElement("button", {
+  }), parts.map((p, i) => /*#__PURE__*/React.createElement("button", {
     key: p.id,
-    onClick: () => setSel(sel === p.id ? null : p.id),
-    title: p.label,
+    type: "button",
+    className: cx('sx-hot', sel === p.id && 'on'),
     style: {
-      position: 'absolute',
       left: p.x,
       top: p.y,
-      transform: 'translate(-50%,-50%)',
-      width: 22,
-      height: 22,
-      borderRadius: '50%',
-      border: '2px solid #fff',
-      background: sel === p.id ? 'var(--acc)' : 'rgba(29,78,216,.82)',
-      boxShadow: '0 0 0 4px rgba(29,78,216,.16), 0 2px 6px rgba(0,0,0,.3)',
-      display: 'grid',
-      placeItems: 'center',
-      color: '#fff',
-      fontSize: 10,
-      fontWeight: 700,
-      cursor: 'pointer',
-      padding: 0
-    }
-  }, "+"))), tabs.length > 1 && /*#__PURE__*/React.createElement("div", {
+      animationDelay: i * 0.35 + 's'
+    },
+    onClick: () => setSel(sel === p.id ? null : p.id),
+    "aria-label": p.label,
+    title: p.label
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "sx-hot-dot"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "sx-hot-ring"
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "sx-fig-side"
+  }, tabs.length > 1 && /*#__PURE__*/React.createElement("div", {
     className: "sx-tabs"
   }, tabs.map((t, i) => /*#__PURE__*/React.createElement("button", {
     key: i,
@@ -1538,18 +1623,22 @@ function Figure({
       setTi(i);
       setSel(null);
     }
-  }, t.label))), active && /*#__PURE__*/React.createElement("div", {
-    className: "sx-part-card fade"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, t.label))), /*#__PURE__*/React.createElement("div", {
+    className: cx('sx-fig-detail', active && 'has')
+  }, active ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "pt"
-  }, active.label), /*#__PURE__*/React.createElement("span", {
+  }, active.label), /*#__PURE__*/React.createElement("div", {
     className: "pm",
     dangerouslySetInnerHTML: {
       __html: mathify(active.desc)
     }
-  })), /*#__PURE__*/React.createElement("figcaption", {
+  })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "pt"
+  }, "Explore the diagram"), /*#__PURE__*/React.createElement("div", {
+    className: "pm"
+  }, parts.length ? 'Tap any glowing point on the diagram and what it does appears here.' : 'The caption below explains what to notice.'))))), /*#__PURE__*/React.createElement("figcaption", {
     className: "sx-fig-cap"
-  }, /*#__PURE__*/React.createElement("b", null, "Figure."), " ", tab.cap || (parts.length ? 'Tap a + marker to read what that part does.' : '')));
+  }, /*#__PURE__*/React.createElement("b", null, "Figure."), " ", tab.cap));
 }
 
 /* ---------------- Sim building blocks ---------------- */
@@ -1888,8 +1977,7 @@ function Quiz({
   const score = items.reduce((s, q, i) => s + (ans[i] === q.a ? 1 : 0), 0);
   const pct = Math.round(100 * score / items.length);
   return /*#__PURE__*/React.createElement("div", {
-    className: "sx-quiz",
-    id: "quiz"
+    className: "sx-quiz"
   }, /*#__PURE__*/React.createElement("div", {
     className: "sx-quiz-h"
   }, /*#__PURE__*/React.createElement("span", {
@@ -2052,20 +2140,42 @@ const Formulas = ({
   }
 }))));
 
-/* ---------------- Section ---------------- */
-function Section({
+/* ---------------- Topic: a collapsible section ---------------- */
+function Topic({
   s,
-  index
+  open,
+  onToggle,
+  children
 }) {
   return /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
+    className: cx('sx-topic', open && 'open'),
     id: s.id,
     "data-sec": s.id
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, s.no && /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, s.no), /*#__PURE__*/React.createElement("h2", null, s.title)), s.core && /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "sx-topic-head",
+    type: "button",
+    onClick: onToggle,
+    "aria-expanded": open
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "sx-topic-no"
+  }, s.no), /*#__PURE__*/React.createElement("span", {
+    className: "sx-topic-title"
+  }, /*#__PURE__*/React.createElement("h2", null, s.title), !open && s.core && /*#__PURE__*/React.createElement("span", {
+    className: "sx-topic-core",
+    dangerouslySetInnerHTML: {
+      __html: mathify(s.core)
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "sx-topic-cv",
+    "aria-hidden": "true"
+  }, "\u25BE")), /*#__PURE__*/React.createElement("div", {
+    className: "sx-topic-body"
+  }, children));
+}
+function SectionBody({
+  s
+}) {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, s.core && /*#__PURE__*/React.createElement("p", {
     className: "sx-core",
     dangerouslySetInnerHTML: {
       __html: mathify(s.core)
@@ -2087,6 +2197,40 @@ function Section({
     title: s.bridge.title,
     open: s.bridge.open
   }, s.bridge.body), s.check && /*#__PURE__*/React.createElement(Check, s.check));
+}
+
+/* ---------------- Questions nested inside a topic ---------------- */
+function QPanel({
+  quiz,
+  bank
+}) {
+  const [open, setOpen] = useState(false);
+  const nq = (quiz || []).length,
+    nb = (bank || []).length;
+  const total = nq + nb;
+  if (!total) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: cx('sx-qpanel', open && 'open')
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "sx-qpanel-head",
+    type: "button",
+    onClick: () => setOpen(!open),
+    "aria-expanded": open
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "sx-qpanel-k"
+  }, "Questions on this topic"), /*#__PURE__*/React.createElement("span", {
+    className: "sx-qpanel-n"
+  }, total), /*#__PURE__*/React.createElement("span", {
+    className: "sx-topic-cv",
+    "aria-hidden": "true"
+  }, "\u25BE")), open && /*#__PURE__*/React.createElement("div", {
+    className: "sx-qpanel-body fade"
+  }, nq > 0 && /*#__PURE__*/React.createElement(Quiz, {
+    items: quiz,
+    title: 'Check yourself · ' + nq
+  }), nb > 0 && /*#__PURE__*/React.createElement(AnswerBank, {
+    items: bank
+  })));
 }
 function Block({
   b
@@ -2164,6 +2308,120 @@ function FootNav({
   }, "Revision Kit")));
 }
 
+/* ---------------- routing questions to their topic ---------------- */
+const STOPW = new Set('the a an and or of to in on for with is are was were be been by as at from that this these those it its their they them then than so such not no but if into over under about more most other some any each which who whom whose what when where why how all both can could may might will would shall should do does did done have has had having you your our my me us also very much many few less there here one two three'.split(' '));
+function wordsOf(txt) {
+  const m = {};
+  String(txt || '').toLowerCase().replace(/<[^>]+>/g, ' ').split(/[^a-z]+/).forEach(w => {
+    if (w.length > 2 && !STOPW.has(w)) m[w] = (m[w] || 0) + 1;
+  });
+  return m;
+}
+
+/* all the readable text of a section, without its diagram markup */
+function blobOf(s) {
+  const parts = [s.title || '', s.core || ''];
+  const SKIP = {
+    svg: 1,
+    parts: 1,
+    tabs: 1,
+    fig: 1,
+    cap: 1,
+    label: 1,
+    desc: 1
+  };
+  const walk = (o, depth) => {
+    if (o == null || depth > 6) return;
+    if (typeof o === 'string') {
+      parts.push(o);
+      return;
+    }
+    if (Array.isArray(o)) {
+      o.forEach(x => walk(x, depth + 1));
+      return;
+    }
+    if (typeof o === 'object') {
+      Object.keys(o).forEach(k => {
+        if (!SKIP[k]) walk(o[k], depth + 1);
+      });
+    }
+  };
+  walk(s.body, 0);
+  walk(s.blocks, 0);
+  return parts.join(' ');
+}
+function buildQuestionMap(c) {
+  const secs = c.sections || [];
+  const docs = secs.map(s => wordsOf(blobOf(s)));
+  const df = {};
+  docs.forEach(d => Object.keys(d).forEach(k => {
+    df[k] = (df[k] || 0) + 1;
+  }));
+  const N = docs.length || 1;
+  const idf = k => Math.log((N + 1) / ((df[k] || 0) + 1)) + 1;
+  const vec = m => {
+    const v = {};
+    Object.keys(m).forEach(k => {
+      v[k] = (1 + Math.log(m[k])) * idf(k);
+    });
+    return v;
+  };
+  const norm = v => Math.sqrt(Object.keys(v).reduce((a, k) => a + v[k] * v[k], 0)) || 1;
+  const docsV = docs.map(vec),
+    docsN = docsV.map(norm);
+  const map = {};
+  secs.forEach(s => {
+    map[s.id] = {
+      quiz: [],
+      bank: []
+    };
+  });
+  const loose = {
+    quiz: [],
+    bank: []
+  };
+  const route = text => {
+    const qv = vec(wordsOf(text)),
+      qn = norm(qv);
+    let best = null,
+      bs = 0;
+    docsV.forEach((dv, i) => {
+      let dot = 0;
+      Object.keys(qv).forEach(k => {
+        if (dv[k]) dot += qv[k] * dv[k];
+      });
+      const sc = dot / (qn * docsN[i]);
+      if (sc > bs) {
+        bs = sc;
+        best = secs[i].id;
+      }
+    });
+    return bs > 0.035 ? best : null;
+  };
+  (c.quiz || []).forEach(q => {
+    const id = route((q.q || '') + ' ' + (q.why || ''));
+    (id ? map[id].quiz : loose.quiz).push(q);
+  });
+  const qb = typeof window !== 'undefined' && window.SX_QBANK || {};
+  const addBank = (it, group) => {
+    const id = route((it.q || '') + ' ' + (it.ans || ''));
+    const item = {
+      q: it.q,
+      marks: it.marks,
+      ans: it.ans,
+      keywords: it.keywords,
+      group: group
+    };
+    (id ? map[id].bank : loose.bank).push(item);
+  };
+  ['ncert', 'important', 'pyq'].forEach(k => (qb[k] || []).forEach(it => addBank(it, k)));
+  (c.answers || []).forEach(it => addBank(it, 'answer'));
+  return {
+    map: map,
+    loose: loose
+  };
+}
+
 /* ---------------- App ---------------- */
 function App({
   chapter: c,
@@ -2171,203 +2429,135 @@ function App({
 }) {
   const [theme, setTheme] = useLocal('sx-theme', 'light');
   const [font, setFont] = useLocal('sx-font', 'md');
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(c.sections[0] && c.sections[0].id);
-  const [seen, setSeen] = useLocal('sx-seen-' + c.id, []);
-  const QB = window.SX_QBANK || null;
-  useEffect(() => {
-    if (location.hash) {
-      const el = document.getElementById(location.hash.slice(1));
-      if (el) setTimeout(() => el.scrollIntoView({
-        behavior: 'auto',
-        block: 'start'
-      }), 60);
-    }
-  }, []);
+  const [closed, setClosed] = useLocal('sx-closed-' + c.id, []);
+  const qm = useMemo(() => buildQuestionMap(c), [c]);
+  const labmap = typeof window !== 'undefined' && window.SX_LABMAP || {};
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-subject', c.subject);
     document.body.setAttribute('data-fontsize', font);
   }, [theme, font, c.subject]);
   useEffect(() => {
-    const els = [...document.querySelectorAll('[data-sec]')];
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const id = e.target.getAttribute('data-sec');
-          setActive(id);
-          setSeen(prev => prev.includes(id) ? prev : [...prev, id]);
-        }
-      });
-    }, {
-      rootMargin: '-15% 0px -70% 0px',
-      threshold: 0
-    });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [c.id]);
-  const progress = Math.min(100, Math.round(100 * seen.filter(id => c.sections.some(s => s.id === id)).length / Math.max(c.sections.length, 1)));
-  const sections = useMemo(() => {
-    if (!query.trim()) return c.sections;
-    const q = query.toLowerCase();
-    return c.sections.filter(s => (s.title + ' ' + (s.core || '') + ' ' + (s.no || '')).toLowerCase().includes(q));
-  }, [query, c]);
+    if (location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) setTimeout(() => el.scrollIntoView({
+        behavior: 'auto',
+        block: 'start'
+      }), 80);
+    }
+  }, []);
+  const q = query.trim().toLowerCase();
+  const hit = s => !q || ((s.title || '') + ' ' + (s.core || '') + ' ' + blobOf(s)).toLowerCase().indexOf(q) >= 0;
+  const shown = c.sections.filter(hit);
+  const isOpen = id => q ? true : closed.indexOf(id) < 0;
+  const toggle = id => setClosed(closed.indexOf(id) < 0 ? closed.concat([id]) : closed.filter(x => x !== id));
+  const used = [];
+  Object.keys(labmap).forEach(k => (labmap[k] || []).forEach(n => used.push(n)));
+  const looseLabs = (c.labs || []).filter(l => used.indexOf(l.component) < 0);
+  const extra = [];
+  if (looseLabs.length) extra.push({
+    id: 'labs',
+    title: 'Virtual labs'
+  });
+  if (c.cards || c.formulas) extra.push({
+    id: 'revision',
+    title: 'Revision — flashcards and formulas'
+  });
+  if (qm.loose.quiz.length + qm.loose.bank.length > 0) extra.push({
+    id: 'moreq',
+    title: 'More questions from this chapter'
+  });
   return /*#__PURE__*/React.createElement("div", {
     className: "sx-shell"
-  }, open && /*#__PURE__*/React.createElement("div", {
-    className: "sx-scrim",
-    onClick: () => setOpen(false)
-  }), /*#__PURE__*/React.createElement(Sidebar, {
-    chapter: c,
-    sections: c.sections,
-    active: active,
-    open: open,
-    onClose: () => setOpen(false),
-    progress: progress
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "sx-main"
   }, /*#__PURE__*/React.createElement(TopBar, {
     chapter: c,
-    onMenu: () => setOpen(true),
-    query: query,
-    setQuery: setQuery,
+    sections: c.sections,
     theme: theme,
     setTheme: setTheme,
     font: font,
-    setFont: setFont
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "sx-wrap"
+    setFont: setFont,
+    menu: menu,
+    setMenu: setMenu,
+    query: query,
+    setQuery: setQuery,
+    extra: extra
+  }), /*#__PURE__*/React.createElement("main", {
+    className: "sx-main"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "sx-page"
   }, /*#__PURE__*/React.createElement(Hero, {
-    c: c
-  }), c.map && /*#__PURE__*/React.createElement("div", {
-    style: {
-      paddingTop: 30
-    }
-  }, /*#__PURE__*/React.createElement(ConceptMap, {
+    c: c,
+    qcount: Object.keys(qm.map).reduce((a, k) => a + qm.map[k].quiz.length + qm.map[k].bank.length, 0) + qm.loose.quiz.length + qm.loose.bank.length
+  }), c.map && /*#__PURE__*/React.createElement(ConceptMap, {
     map: c.map
-  })), sections.map((s, i) => /*#__PURE__*/React.createElement(Section, {
+  }), shown.map(s => /*#__PURE__*/React.createElement(Topic, {
     key: s.id,
     s: s,
-    index: i
-  })), c.labs && c.labs.length > 0 && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "labs",
-    "data-sec": "labs"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "LAB"), /*#__PURE__*/React.createElement("h2", null, "Virtual labs")), /*#__PURE__*/React.createElement(H, {
-    html: c.labIntro || 'Each lab runs a real calculation. Change a variable, watch the numbers, then write down what you observed — that is exactly what a physics practical record asks for.',
+    open: isOpen(s.id),
+    onToggle: () => toggle(s.id)
+  }, /*#__PURE__*/React.createElement(SectionBody, {
+    s: s
+  }), (labmap[s.id] || []).map(name => {
+    const Lab = sims && sims[name];
+    return Lab ? /*#__PURE__*/React.createElement(Lab, {
+      key: name
+    }) : null;
+  }), /*#__PURE__*/React.createElement(QPanel, {
+    quiz: qm.map[s.id].quiz,
+    bank: qm.map[s.id].bank
+  }))), !q && qm.loose.quiz.length + qm.loose.bank.length > 0 && /*#__PURE__*/React.createElement(Topic, {
+    s: {
+      id: 'moreq',
+      no: 'Q',
+      title: 'More questions from this chapter',
+      core: 'Questions that draw on several topics at once.'
+    },
+    open: isOpen('moreq'),
+    onToggle: () => toggle('moreq')
+  }, /*#__PURE__*/React.createElement(QPanel, {
+    quiz: qm.loose.quiz,
+    bank: qm.loose.bank
+  })), looseLabs.length > 0 && /*#__PURE__*/React.createElement(Topic, {
+    s: {
+      id: 'labs',
+      no: 'LAB',
+      title: 'Virtual labs',
+      core: 'Simulations that compute in real time — change a value and the numbers follow.'
+    },
+    open: isOpen('labs'),
+    onToggle: () => toggle('labs')
+  }, /*#__PURE__*/React.createElement(H, {
+    html: c.labIntro || 'Each lab runs a real calculation. Change a variable, watch the numbers, then write down what you observed.',
     className: "sx-body"
-  }), c.labs.map((lab, i) => {
-    const Comp = sims && sims[lab.component];
-    return Comp ? /*#__PURE__*/React.createElement(Comp, {
+  }), looseLabs.map((lab, i) => {
+    const Lab = sims && sims[lab.component];
+    return Lab ? /*#__PURE__*/React.createElement(Lab, {
       key: i
-    }) : /*#__PURE__*/React.createElement(Note, {
-      key: i,
-      kind: "warn"
-    }, "Lab ", /*#__PURE__*/React.createElement("b", null, lab.component), " is not registered in this page.");
-  })), c.quiz && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "quiz-sec",
-    "data-sec": "quiz-sec"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "TEST"), /*#__PURE__*/React.createElement("h2", null, "Mastery quiz")), /*#__PURE__*/React.createElement(H, {
-    html: c.quizIntro || 'Twenty questions in board-exam style: recall, reasoning, numericals and application. Every answer is explained, so a wrong answer teaches you something.',
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(Quiz, {
-    items: c.quiz
-  })), c.cards && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "cards-sec",
-    "data-sec": "cards-sec"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "RECALL"), /*#__PURE__*/React.createElement("h2", null, "Flashcards")), /*#__PURE__*/React.createElement(H, {
-    html: "Tap a card to flip it. Say the answer out loud <em>before</em> you flip \u2014 that effort is what builds memory.",
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(Cards, {
+    }) : null;
+  })), (c.cards || c.formulas) && /*#__PURE__*/React.createElement(Topic, {
+    s: {
+      id: 'revision',
+      no: 'REV',
+      title: 'Revision — flashcards and formulas',
+      core: 'The whole chapter in recall form: flip a card, then check the formula sheet.'
+    },
+    open: isOpen('revision'),
+    onToggle: () => toggle('revision')
+  }, c.cards && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, "Flashcards"), /*#__PURE__*/React.createElement(Cards, {
     items: c.cards
-  })), c.formulas && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "formulas",
-    "data-sec": "formulas"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "SHEET"), /*#__PURE__*/React.createElement("h2", null, "Formula sheet")), /*#__PURE__*/React.createElement(H, {
-    html: "Everything you must be able to write from memory, with the condition under which each one is valid.",
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(Formulas, {
+  })), c.formulas && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, "Formula sheet"), /*#__PURE__*/React.createElement(Formulas, {
     items: c.formulas
-  })), c.answers && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "answers",
-    "data-sec": "answers"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "EXAM"), /*#__PURE__*/React.createElement("h2", null, "Exam answer bank")), /*#__PURE__*/React.createElement(H, {
-    html: c.answersIntro || 'Model answers written the way a CBSE examiner wants them: the physics first, then the numbers, then the unit. The green tags are the words that earn the mark.',
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(AnswerBank, {
-    items: c.answers
-  })), QB && QB.important && QB.important.length > 0 && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "important",
-    "data-sec": "important"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "Q&A"), /*#__PURE__*/React.createElement("h2", null, "Important questions")), /*#__PURE__*/React.createElement(H, {
-    html: QB.importantIntro || 'The questions this chapter is actually examined on, in board-exam wording. Try each one on paper before you open the answer.',
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(AnswerBank, {
-    items: QB.important
-  })), QB && QB.pyq && QB.pyq.length > 0 && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "pyq",
-    "data-sec": "pyq"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "PYQ"), /*#__PURE__*/React.createElement("h2", null, "Previous years\u2019 board questions")), /*#__PURE__*/React.createElement(H, {
-    html: QB.pyqIntro || 'Questions that have appeared in CBSE board papers and keep coming back, with full answers. Marks are shown for each.',
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(AnswerBank, {
-    items: QB.pyq
-  })), QB && QB.ncert && QB.ncert.length > 0 && /*#__PURE__*/React.createElement("section", {
-    className: "sx-sec",
-    id: "ncert",
-    "data-sec": "ncert"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "sx-sec-head"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sx-sec-no"
-  }, "NCERT"), /*#__PURE__*/React.createElement("h2", null, "NCERT exercise \u2014 worked solutions")), /*#__PURE__*/React.createElement(H, {
-    html: QB.ncertIntro || 'Every question from the end of the NCERT chapter, answered the way the marking scheme wants it: the reasoning first, then the numbers, then the unit.',
-    className: "sx-body"
-  }), /*#__PURE__*/React.createElement(AnswerBank, {
-    items: QB.ncert
-  })), /*#__PURE__*/React.createElement(FootNav, {
+  }))), /*#__PURE__*/React.createElement(FootNav, {
     chapter: c
   }))));
 }
 window.SX = {
   App,
-  Section,
-  Block,
+  Topic,
+  SectionBody,
+  QPanel,
   M,
   MM,
   H,
@@ -2386,8 +2576,9 @@ window.SX = {
   Figure,
   ConceptMap,
   Hero,
-  Sidebar,
   FootNav,
+  TopBar,
+  ContentsMenu,
   Sim,
   SimStage,
   Ctrls,
@@ -2402,6 +2593,11 @@ window.SX = {
   clamp,
   fmt,
   useLocal
+};
+window.SX_LABMAP = {
+  "s1": ["EyeLab"],
+  "s4": ["PrismLab"],
+  "s6": ["ScatterLab"]
 };
 window.SX_QBANK = {
   "ncertIntro": "These are all the end-of-chapter questions of the NCERT chapter, answered in full — attempt them yourself first, then check your answer point by point.",
