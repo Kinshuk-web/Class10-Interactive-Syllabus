@@ -694,6 +694,16 @@ h1,h2,h3,h4{font-family:inherit;font-weight:800;letter-spacing:-.02em}
 .sx-sub-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:11.5px;font-weight:700;
   letter-spacing:.04em;text-transform:uppercase;color:var(--ink4)}
 
+/* ---------- fun: chapter emoji + colour accents ---------- */
+.sx-hero-emoji{font-size:44px;line-height:1;margin-bottom:14px;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.sx-topic-eyebrow{font-size:11.5px;letter-spacing:.06em}
+.sx-topic-body{border-top:4px solid var(--acc);border-radius:22px}
+.sx-sub-h h4{color:var(--ink)}
+.sx-sub{border-left:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.sx-def{border-left:4px solid var(--acc)}
+.sx-qpanel{border-left:4px solid var(--acc-2)}
+.sx-sim{border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}
+
 /* ---------- per-chapter themes ---------- */
 html[data-chapter="chem1"]{--acc:#c2410c;--acc-2:#ea580c;--acc-soft:#fdeee3;--acc-ink:#8a3d05;--hero-a:#7c2d12;--hero-b:#431407}
 html[data-theme="dark"][data-chapter="chem1"]{--acc:#ff9d6b;--acc-soft:rgba(255,157,107,.14);--acc-ink:#ff9d6b;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
@@ -705,18 +715,18 @@ html[data-chapter="chem4"]{--acc:#6d28d9;--acc-2:#7c3aed;--acc-soft:#efe9fd;--ac
 html[data-theme="dark"][data-chapter="chem4"]{--acc:#b79bff;--acc-soft:rgba(183,155,255,.14);--acc-ink:#b79bff;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
 html[data-chapter="bio1"]{--acc:#047857;--acc-2:#059669;--acc-soft:#e2f4ec;--acc-ink:#045c42;--hero-a:#065f46;--hero-b:#022c22}
 html[data-theme="dark"][data-chapter="bio1"]{--acc:#5eead4;--acc-soft:rgba(94,234,212,.13);--acc-ink:#5eead4;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
-html[data-chapter="bio2"]{--acc:#4338ca;--acc-2:#4f46e5;--acc-soft:#e9e8fd;--acc-ink:#312e81;--hero-a:#312e81;--hero-b:#1e1b4b}
-html[data-theme="dark"][data-chapter="bio2"]{--acc:#a5b4fc;--acc-soft:rgba(165,180,252,.14);--acc-ink:#a5b4fc;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
-html[data-chapter="bio3"]{--acc:#a21caf;--acc-2:#c026d3;--acc-soft:#fbe9fd;--acc-ink:#701a75;--hero-a:#3b1d5e;--hero-b:#12071f}
-html[data-theme="dark"][data-chapter="bio3"]{--acc:#e879f9;--acc-soft:rgba(232,121,249,.13);--acc-ink:#e879f9;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
-html[data-chapter="bio4"]{--acc:#0f766e;--acc-2:#0d9488;--acc-soft:#e2f3f1;--acc-ink:#0b5a54;--hero-a:#115e59;--hero-b:#042f2e}
-html[data-theme="dark"][data-chapter="bio4"]{--acc:#5eead4;--acc-soft:rgba(94,234,212,.13);--acc-ink:#5eead4;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
+html[data-chapter="bio2"]{--acc:#1a564e;--acc-2:#e88a1a;--acc-soft:#e3f0ed;--acc-ink:#11423c;--hero-a:#312e81;--hero-b:#1e1b4b}
+html[data-theme="dark"][data-chapter="bio2"]{--acc:#5eead4;--acc-soft:rgba(94,234,212,.13);--acc-ink:#5eead4;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
+html[data-chapter="bio3"]{--acc:#4f46e5;--acc-2:#e11d48;--acc-soft:#e9e7fd;--acc-ink:#312e81;--hero-a:#3b1d5e;--hero-b:#12071f}
+html[data-theme="dark"][data-chapter="bio3"]{--acc:#a5b4fc;--acc-soft:rgba(165,180,252,.14);--acc-ink:#a5b4fc;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
+html[data-chapter="bio4"]{--acc:#4f46e5;--acc-2:#e11d48;--acc-soft:#e9e7fd;--acc-ink:#312e81;--hero-a:#115e59;--hero-b:#042f2e}
+html[data-theme="dark"][data-chapter="bio4"]{--acc:#a5b4fc;--acc-soft:rgba(165,180,252,.14);--acc-ink:#a5b4fc;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
 html[data-chapter="phys1"]{--acc:#1d4ed8;--acc-2:#2563eb;--acc-soft:#e9eeff;--acc-ink:#1739a8;--hero-a:#1e3a8a;--hero-b:#0f172a}
 html[data-theme="dark"][data-chapter="phys1"]{--acc:#8fb0ff;--acc-soft:rgba(143,176,255,.14);--acc-ink:#8fb0ff;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
-html[data-chapter="phys3"]{--acc:#0891b2;--acc-2:#06b6d4;--acc-soft:#e2f5fa;--acc-ink:#0a5c72;--hero-a:#155e75;--hero-b:#083344}
-html[data-theme="dark"][data-chapter="phys3"]{--acc:#67e8f9;--acc-soft:rgba(103,232,249,.13);--acc-ink:#67e8f9;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
-html[data-chapter="phys2"]{--acc:#b45309;--acc-2:#d97706;--acc-soft:#fdf1e0;--acc-ink:#84400a;--hero-a:#147a6b;--hero-b:#0f5e52}
-html[data-theme="dark"][data-chapter="phys2"]{--acc:#fbbf24;--acc-soft:rgba(251,191,36,.13);--acc-ink:#fbbf24;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
+html[data-chapter="phys3"]{--acc:#1a564e;--acc-2:#e88a1a;--acc-soft:#e3f0ed;--acc-ink:#11423c;--hero-a:#155e75;--hero-b:#083344}
+html[data-theme="dark"][data-chapter="phys3"]{--acc:#5eead4;--acc-soft:rgba(94,234,212,.13);--acc-ink:#5eead4;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
+html[data-chapter="phys2"]{--acc:#147a6b;--acc-2:#f59e0b;--acc-soft:#e2f1ee;--acc-ink:#0f5e52;--hero-a:#147a6b;--hero-b:#0f5e52}
+html[data-theme="dark"][data-chapter="phys2"]{--acc:#5eead4;--acc-soft:rgba(94,234,212,.13);--acc-ink:#5eead4;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
 html[data-chapter="phys4"]{--acc:#b91c1c;--acc-2:#dc2626;--acc-soft:#fdeaea;--acc-ink:#7f1d1d;--hero-a:#7f1d1d;--hero-b:#450a0a}
 html[data-theme="dark"][data-chapter="phys4"]{--acc:#fca5a5;--acc-soft:rgba(252,165,165,.13);--acc-ink:#fca5a5;--bg:#0b1220;--surface:#121c2e;--surface2:#0f1829}
 html[data-chapter="bio5"]{--acc:#4d7c0f;--acc-2:#65a30d;--acc-soft:#f0f6e0;--acc-ink:#3f6212;--hero-a:#365314;--hero-b:#1a2e05}
@@ -1066,6 +1076,23 @@ const {
 } = React;
 
 /* ---------------- Chapter registry (shared by every page) ---------------- */
+const CHAPTER_ICON = {
+  chem1: '⚗️',
+  chem2: '🧪',
+  chem3: '🔩',
+  chem4: '🔥',
+  bio1: '🌿',
+  bio2: '🧠',
+  bio3: '🧬',
+  bio4: '🫛',
+  bio5: '🌏',
+  phys1: '💡',
+  phys3: '👁️',
+  phys2: '⚡',
+  phys4: '🧲',
+  kit: '📚',
+  ptable: '🔬'
+};
 const CHAPTERS = [{
   id: 'chem1',
   no: 1,
@@ -2262,7 +2289,8 @@ const Formulas = ({
 /* ---------------- Topic ---------------- */
 function Topic({
   s,
-  children
+  children,
+  icon
 }) {
   return /*#__PURE__*/React.createElement("section", {
     className: "sx-topic",
@@ -2682,7 +2710,8 @@ function App({
     map: c.map
   }), shown.map(s => /*#__PURE__*/React.createElement(Topic, {
     key: s.id,
-    s: s
+    s: s,
+    icon: CHAPTER_ICON[c.id]
   }, /*#__PURE__*/React.createElement(SectionBody, {
     s: s
   }), (labmap[s.id] || []).map(name => {
