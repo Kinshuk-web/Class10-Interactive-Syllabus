@@ -392,6 +392,12 @@
           b.classList.toggle('on', b.dataset.v === String(state[c.key]));
         });
       });
+      // controls that only matter in some modes
+      controls.forEach(function (c, i) {
+        if (!c.when) return;
+        var wrap = mount.querySelector('[data-ctrl="' + i + '"]');
+        if (wrap) wrap.style.display = c.when(state) ? '' : 'none';
+      });
       // reads
       reads.forEach(function (r, i) {
         var el = mount.querySelector('[data-read="' + i + '"]');
