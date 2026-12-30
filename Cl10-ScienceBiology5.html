@@ -1344,7 +1344,7 @@
       for (var gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
       for (var gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-      var cxL = W * 0.36, maxW = Math.min(W * 0.52, 380);
+      var cxL = W * 0.42, maxW = Math.min(W * 0.40, 320);
       var bh = (H - 86) / levels, y0 = H - 46;
       var wOf = function (e) { return maxW * Math.pow(Math.max(e, 0) / E0, 0.30); };
       var cols = ['#10b981', '#34d399', '#f59e0b', '#f97316', '#ef4444', '#dc2626'];

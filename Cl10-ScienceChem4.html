@@ -2362,26 +2362,336 @@ const TARGETS={
   ethene:{f:'C₂H₄',atoms:{C:2,H:4},bonds:2},
   ethyne:{f:'C₂H₂',atoms:{C:2,H:2},bonds:3},
   ethanol:{f:'C₂H₅OH',atoms:{C:2,H:6,O:1}},
-  ethanoic:{f:'CH₃COOH',atoms:{C:2,H:4,O:2}}
+  ethanoic:{f:'CH₃COOH',atoms:{C:2,H:4,O:2}},
+  propane:{f:'C₃H₈',atoms:{C:3,H:8}},
+  propan2ol:{f:'CH₃CHOHCH₃',atoms:{C:3,H:8,O:1}},
+  chloroethane:{f:'C₂H₅Cl',atoms:{C:2,H:5,Cl:1}}
 };
+/* ---- naming algorithm: turns the built structure into an IUPAC name ---- */
+  var VAL = { C: 4, H: 1, O: 2, N: 3, Cl: 1, Br: 1 };
+  var STEM = ['', 'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec'];
+  var MULT = { 2: 'di', 3: 'tri', 4: 'tetra', 5: 'penta' };
+  var ALKYL = { 1: 'methyl', 2: 'ethyl', 3: 'propyl', 4: 'butyl' };
+
+  function mbName(atoms) {
+    if (!atoms || !atoms.length) return { ok: false, name: '', formula: '', why: 'empty' };
+    var byId = {}, adj = {}, el = {};
+    atoms.forEach(function (a) { byId[a.id] = a; el[a.id] = a.el; adj[a.id] = []; });
+    atoms.forEach(function (a) {
+      if (a.parent != null && byId[a.parent]) {
+        adj[a.id].push({ to: a.parent, o: a.order });
+        adj[a.parent].push({ to: a.id, o: a.order });
+      }
+    });
+
+    /* ---- 1. every atom must have its full valency ---- */
+    for (var i = 0; i < atoms.length; i++) {
+      var a = atoms[i];
+      var used = adj[a.id].reduce(function (s, e) { return s + e.o; }, 0);
+      if (used !== VAL[a.el]) return { ok: false, name: '', formula: '', why: 'valency' };
+    }
+
+    function nb(id) { return adj[id].map(function (e) { return { id: e.to, o: e.o, el: el[e.to] }; }); }
+    function has(ns, e, o) { return ns.some(function (x) { return x.el === e && (o == null || x.o === o); }); }
+
+    var carbons = atoms.filter(function (x) { return x.el === 'C'; }).map(function (x) { return x.id; });
+    if (!carbons.length) return { ok: false, name: '', formula: '', why: 'no carbon' };
+
+    /* ---- 2. functional groups ---- */
+    var acid = [], ester = [], ald = [], ket = [], alc = [], amine = [], nitrile = [], ether = [], halo = [], ene = [], yne = [];
+
+    carbons.forEach(function (id) {
+      var ns = nb(id);
+      var dblO = ns.filter(function (x) { return x.el === 'O' && x.o === 2; });
+      if (dblO.length === 1) {
+        var singleO = ns.filter(function (x) { return x.el === 'O' && x.o === 1; });
+        if (singleO.length) {
+          var on = nb(singleO[0].id);
+          if (on.some(function (x) { return x.el === 'C'; }) && !on.some(function (x) { return x.el === 'H'; }))
+            ester.push({ c: id, o: singleO[0].id });
+          else acid.push(id);
+        } else if (has(ns, 'H')) ald.push(id);
+        else ket.push(id);
+      }
+      ns.forEach(function (x) {
+        if (x.el === 'C' && x.o === 2) ene.push(id);
+        if (x.el === 'C' && x.o === 3) yne.push(id);
+        if (x.el === 'N' && x.o === 3) nitrile.push(id);
+      });
+    });
+    atoms.forEach(function (x) {
+      if (x.el === 'O') {
+        var ns = nb(x.id);
+        if (ns.length === 2 && ns.every(function (y) { return y.o === 1; })) {
+          if (ns.some(function (y) { return y.el === 'H'; }) && ns.some(function (y) { return y.el === 'C'; })) alc.push(x.id);
+          else if (ns.filter(function (y) { return y.el === 'C'; }).length === 2) ether.push(x.id);
+        }
+      }
+      if (x.el === 'N') {
+        var ns2 = nb(x.id);
+        if (ns2.every(function (y) { return y.o === 1; }) && ns2.some(function (y) { return y.el === 'C'; })) amine.push(x.id);
+      }
+      if ((x.el === 'Cl' || x.el === 'Br') && adj[x.id].length === 1 && el[adj[x.id][0].to] === 'C') halo.push(x.id);
+    });
+
+    /* ---- 3. principal group (highest priority first) ---- */
+    var P = null;
+    if (acid.length) P = { t: 'acid', c: acid[0] };
+    else if (ester.length) P = { t: 'ester', c: ester[0].c, o: ester[0].o };
+    else if (ald.length) P = { t: 'ald', c: ald[0] };
+    else if (ket.length) P = { t: 'ket', c: ket[0] };
+    else if (alc.length) P = { t: 'alc', c: nb(alc[0]).filter(function (x) { return x.el === 'C'; })[0].id, x: alc[0] };
+    else if (amine.length) P = { t: 'amine', c: nb(amine[0]).filter(function (x) { return x.el === 'C'; })[0].id, x: amine[0] };
+    else if (nitrile.length) P = { t: 'nitrile', c: nitrile[0] };
+    var fixedEnd = P && (P.t === 'acid' || P.t === 'ald' || P.t === 'nitrile' || P.t === 'ester');
+
+    /* ---- 4. all carbon chains (paths in the C–C tree) ---- */
+    function ccNbrs(id) { return adj[id].filter(function (e) { return el[e.to] === 'C'; }).map(function (e) { return e.to; }); }
+    var paths = [];
+    carbons.forEach(function (start) {
+      (function go(path) {
+        paths.push(path.slice());
+        ccNbrs(path[path.length - 1]).forEach(function (n) {
+          if (path.indexOf(n) < 0) { path.push(n); go(path); path.pop(); }
+        });
+      })([start]);
+    });
+    // keep only the endpoints of each path once (a path and its reverse are the same chain)
+    var seen = {}, chains = [];
+    paths.forEach(function (p) {
+      var key = p.slice().sort(function (x, y) { return x - y; }).join(',');
+      if (seen[key]) return;
+      seen[key] = 1;
+      chains.push(p);
+    });
+    // a chain must be maximal: both ends cannot be extended along a C–C bond
+    chains = chains.filter(function (p) {
+      var a = ccNbrs(p[0]).filter(function (n) { return p.indexOf(n) < 0; });
+      var b = ccNbrs(p[p.length - 1]).filter(function (n) { return p.indexOf(n) < 0; });
+      return !a.length && !b.length;
+    });
+
+    var cands = chains.filter(function (p) {
+      if (!P) return true;
+      if (fixedEnd) return p[0] === P.c || p[p.length - 1] === P.c;
+      return p.indexOf(P.c) >= 0;
+    });
+    if (!cands.length) cands = chains;
+
+    function multiCount(p) {
+      var m = 0;
+      for (var k = 0; k + 1 < p.length; k++) {
+        var e = adj[p[k]].filter(function (x) { return x.to === p[k + 1]; })[0];
+        if (e && e.o > 1) m += e.o - 1;
+      }
+      return m;
+    }
+    cands.sort(function (x, y) {
+      if (y.length !== x.length) return y.length - x.length;
+      return multiCount(y) - multiCount(x);
+    });
+    var chain = cands[0];
+    var n = chain.length;
+
+    /* ---- 5. numbering (both directions) ---- */
+    function evaluate(path) {
+      var pos = {};
+      path.forEach(function (id, k) { pos[id] = k + 1; });
+      var loc = { P: 99, multi: [], sub: [] };
+      if (P) loc.P = pos[P.c] == null ? 99 : pos[P.c];
+      for (var k = 0; k + 1 < path.length; k++) {
+        var e = adj[path[k]].filter(function (x) { return x.to === path[k + 1]; })[0];
+        if (e && e.o > 1) loc.multi.push(k + 1);
+      }
+      // substituents = chain atoms' neighbours that are not in the chain
+      var subs = [];
+      path.forEach(function (id, k) {
+        adj[id].forEach(function (e2) {
+          if (path.indexOf(e2.to) >= 0) return;
+          if (el[e2.to] === 'H') return;           // hydrogens do not decide numbering
+          subs.push({ at: k + 1, to: e2.to, el: el[e2.to], o: e2.o });
+        });
+      });
+      loc.subs = subs;
+      return loc;
+    }
+    var fwd = evaluate(chain), rev = evaluate(chain.slice().reverse());
+    function keyOf(l) {
+      var s = l.subs.map(function (x) { return x.at; }).sort(function (a, b) { return a - b; }).join(',');
+      return [l.P, l.multi.join(',') || 'z', s];
+    }
+    function better(a, b) {
+      if (a.P !== b.P) return a.P < b.P;
+      var ma = a.multi.join(','), mb = b.multi.join(',');
+      if (ma !== mb) return ma < mb;
+      return a.subs.map(function (x) { return x.at; }).sort().join(',') < b.subs.map(function (x) { return x.at; }).sort().join(',');
+    }
+    var use = better(fwd, rev) ? chain : chain.slice().reverse();
+    var loc = evaluate(use);
+    var pos = {}; use.forEach(function (id, k) { pos[id] = k + 1; });
+
+    /* ---- 6. substituent prefixes ---- */
+    function branchName(atomId, chainIds) {
+      // size of the branch hanging off the chain (count carbons)
+      var seen2 = {}, stack = [atomId], cnt = 0;
+      while (stack.length) {
+        var q = stack.pop();
+        if (seen2[q] || chainIds.indexOf(q) >= 0) continue;
+        seen2[q] = 1; cnt++;
+        adj[q].forEach(function (e) { if (el[e.to] === 'C' && !seen2[e.to]) stack.push(e.to); });
+      }
+      return ALKYL[cnt] || (STEM[cnt] + 'yl');
+    }
+    var skip = {};
+    function skipNb(id, want) {
+      adj[id].forEach(function (e) {
+        if (want && want.indexOf(el[e.to]) < 0) return;
+        skip[e.to] = 1;
+        adj[e.to].forEach(function (e2) { if (el[e2.to] === 'H') skip[e2.to] = 1; });
+      });
+    }
+    if (P) {
+      if (P.t === 'acid') { skipNb(P.c, ['O']); }
+      else if (P.t === 'ald' || P.t === 'ket') { skipNb(P.c, ['O']); }
+      else if (P.t === 'alc') { skip[P.x] = 1; skipNb(P.x, ['H']); }
+      else if (P.t === 'amine') { skip[P.x] = 1; skipNb(P.x, ['H']); }
+      else if (P.t === 'nitrile') { skipNb(P.c, ['N']); }
+      else if (P.t === 'ester') { skip[P.o] = 1; skipNb(P.c, ['O']); skipNb(P.o, ['C']); }
+    }
+    loc.subs = loc.subs.filter(function (x) { return !skip[x.to]; });
+    var subsOut = [];
+    loc.subs.forEach(function (s) {
+      var nm;
+      if (s.el === 'C') nm = branchName(s.to, use);
+      else if (s.el === 'Cl') nm = 'chloro';
+      else if (s.el === 'Br') nm = 'bromo';
+      else if (s.el === 'O') {
+        var on2 = nb(s.to);
+        if (on2.some(function (x) { return x.el === 'H'; })) nm = 'hydroxy';
+        else {
+          var c2 = on2.filter(function (x) { return x.el === 'C'; })[0];
+          if (c2) {
+            var sz = 1, st = [c2.id], sn = {};
+            while (st.length) { var q2 = st.pop(); if (sn[q2] || use.indexOf(q2) >= 0) continue; sn[q2] = 1; sz++; adj[q2].forEach(function (e) { if (el[e.to] === 'C' && !sn[e.to]) st.push(e.to); }); }
+            nm = STEM[sz] + 'oxy';
+          } else nm = 'hydroxy';
+        }
+      }
+      else if (s.el === 'N') nm = 'amino';
+      else if (s.el === 'H') nm = null;
+      if (nm) subsOut.push({ at: s.at, nm: nm });
+    });
+    subsOut.sort(function (a, b) { return a.nm < b.nm ? -1 : a.nm > b.nm ? 1 : 0; });
+
+    // group identical prefixes
+    var pref = '';
+    var groups = {};
+    subsOut.forEach(function (s) { (groups[s.nm] = groups[s.nm] || []).push(s.at); });
+    var nSubs = subsOut.length;
+    Object.keys(groups).sort().forEach(function (nm) {
+      var ats = groups[nm].sort(function (a, b) { return a - b; });
+      var showLoc = !(nSubs === 1 && ats[0] === 1 && n <= 2);
+      pref += (showLoc ? ats.join(',') + '-' : '') + (MULT[ats.length] || '') + nm;
+    });
+
+    /* ---- 7. the main part of the name ---- */
+    var stem = STEM[n] || ('C' + n);
+    var main = '', common = '';
+    var unsat = '';
+    if (loc.multi.length) {
+      var isEne = use.some(function (id, k) {
+        if (k + 1 >= use.length) return false;
+        var e = adj[id].filter(function (x) { return x.to === use[k + 1]; })[0];
+        return e && e.o === 2;
+      });
+      var kind = isEne ? 'ene' : 'yne';
+      var ls = loc.multi.join(',');
+      var noLoc = ls === '1' && n <= 3;
+      unsat = kind === 'ene'
+        ? (noLoc ? 'ene' : '-' + ls + '-ene')
+        : (noLoc ? 'yne' : '-' + ls + '-yne');
+      if (loc.multi.length > 1) unsat = '-' + ls + '-' + (isEne ? 'diene' : 'diyne');
+    }
+    if (!P) {
+      main = stem + (unsat || 'ane');
+    } else if (P.t === 'acid') {
+      main = stem + (unsat || 'an') + 'oic acid';
+      common = { meth: 'formic acid', eth: 'acetic acid', prop: 'propionic acid' }[stem] || '';
+    } else if (P.t === 'ald') {
+      main = stem + (unsat || 'an') + 'al';
+      common = { meth: 'formaldehyde', eth: 'acetaldehyde' }[stem] || '';
+    } else if (P.t === 'ket') {
+      var lp = pos[P.c];
+      main = stem + 'an-' + lp + '-one';
+      common = (stem === 'prop' && lp === 2) ? 'acetone' : '';
+    } else if (P.t === 'alc') {
+      var la = pos[P.c];
+      main = stem + (la === 1 ? 'an' : 'an-' + la + '-') + 'ol';
+      if (la === 1) main = stem + 'an-1-ol';
+      if (la === 1 && n <= 2) main = stem + 'anol';
+    } else if (P.t === 'amine') {
+      var ln = pos[P.c];
+      main = stem + (ln === 1 ? 'an-1-amine' : 'an-' + ln + '-amine');
+      if (ln === 1) main = stem + 'anamine';
+    } else if (P.t === 'nitrile') {
+      main = stem + 'anenitrile';
+    } else if (P.t === 'ester') {
+      // the O side: one carbon attached to the ester oxygen
+      var oN = nb(P.o).filter(function (x) { return x.el === 'C'; })[0];
+      var alkyl = 'methyl', sz2 = 1;
+      if (oN) {
+        sz2 = 1; var st2 = [oN.id], sn2 = {};
+        while (st2.length) { var q3 = st2.pop(); if (sn2[q3] || use.indexOf(q3) >= 0) continue; sn2[q3] = 1; sz2++; adj[q3].forEach(function (e) { if (el[e.to] === 'C' && !sn2[e.to]) st2.push(e.to); }); }
+        alkyl = (ALKYL[sz2] || (STEM[sz2] + 'yl'));
+      }
+      main = alkyl + ' ' + stem + 'anoate';
+      common = '';
+    }
+
+    var name = pref + main;
+
+    /* ---- 8. formula (Hill order) ---- */
+    var cnt = {};
+    atoms.forEach(function (x) { cnt[x.el] = (cnt[x.el] || 0) + 1; });
+    var formula = '';
+    if (cnt.C) formula += 'C' + (cnt.C > 1 ? cnt.C : '');
+    if (cnt.H) formula += 'H' + (cnt.H > 1 ? cnt.H : '');
+    Object.keys(cnt).sort().forEach(function (k) {
+      if (k === 'C' || k === 'H') return;
+      formula += k + (cnt[k] > 1 ? cnt[k] : '');
+    });
+
+    return { ok: true, name: name, formula: formula, common: common, why: '' };
+  }
+
 let MB={atoms:[],sel:null,bond:1,el:'H'};
 function mbReset(){MB={atoms:[{id:0,el:'C',parent:null,order:0}],sel:0,bond:1,el:'H'};}
 function mbUsed(a){return MB.atoms.filter(x=>x.parent===a.id).reduce((s,x)=>s+x.order,0)+(a.parent!=null?a.order:0);}
 function mbRender(){
   const stage=$('#molstage'); if(!stage) return;
-  // layout: BFS radial
-  const pos={}; const root=MB.atoms[0];
-  (function place(node,cx,cy,ang,spread){
-    pos[node.id]=[cx,cy];
-    const kids=MB.atoms.filter(a=>a.parent===node.id);
-    kids.forEach((k,i)=>{const a=ang+(i-(kids.length-1)/2)*(spread); place(k,cx+Math.cos(a)*95,cy+Math.sin(a)*95,a,0.7);});
-  })(root,240,190,0,1.2);
-  const bonds=MB.atoms.filter(a=>a.parent!=null).map(a=>{const p=pos[a.parent],q=pos[a.id];
+  // layout: tidy radial tree — each branch gets room in proportion to its size
+  const pos={};
+  (function(){
+    const kids={}; MB.atoms.forEach(a=>{ if(a.parent!=null){ (kids[a.parent]=kids[a.parent]||[]).push(a.id); } });
+    function leaves(id){ const k=kids[id]; if(!k||!k.length) return 1; return k.reduce((s,x)=>s+leaves(x),0); }
+    const raw={};
+    (function place(id,ang,span,r){
+      raw[id]=[Math.cos(ang)*r, Math.sin(ang)*r];
+      const k=kids[id]||[]; if(!k.length) return;
+      const tot=k.reduce((s,x)=>s+leaves(x),0);
+      let a0=ang-span/2;
+      k.forEach(x=>{ const sp=span*leaves(x)/tot; place(x, a0+sp/2, sp, r+1); a0+=sp; });
+    })(MB.atoms[0].id, -Math.PI/2, Math.PI*2, 0);
+    let maxR=0; Object.keys(raw).forEach(id=>{ maxR=Math.max(maxR, Math.hypot(raw[id][0], raw[id][1])); });
+    const sc = maxR>0 ? Math.min(150/maxR, 105) : 1;
+    Object.keys(raw).forEach(id=>{ pos[id]=[240+raw[id][0]*sc, 190+raw[id][1]*sc]; });
+  })();
+  const bonds=MB.atoms.filter(a=>a.parent!=null&&pos[a.id]&&pos[a.parent]).map(a=>{const p=pos[a.parent],q=pos[a.id];
     let lines=''; const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
     const off=[0,6,-6].slice(0,a.order);
     lines=off.map(o=>`<line x1="${p[0]+nx*o}" y1="${p[1]+ny*o}" x2="${q[0]+nx*o}" y2="${q[1]+ny*o}" stroke="#2dd4bf" stroke-width="3"/>`).join('');
     return lines;}).join('');
-  const nodes=MB.atoms.map(a=>{const [x,y]=pos[a.id]; const E=ELEM[a.el]; const used=mbUsed(a); const ok=used===E.v;
+  const nodes=MB.atoms.filter(a=>pos[a.id]).map(a=>{const [x,y]=pos[a.id]; const E=ELEM[a.el]; const used=mbUsed(a); const ok=used===E.v;
     return `<g style="cursor:pointer" data-atom="${a.id}">
       <circle cx="${x}" cy="${y}" r="24" fill="#0f1729" stroke="${MB.sel===a.id?'#fbbf24':E.c}" stroke-width="${MB.sel===a.id?3:2}"/>
       <text x="${x}" y="${y+5}" text-anchor="middle" fill="#eaf1ff" font-size="15" font-weight="700">${a.el}</text>
@@ -2391,16 +2701,24 @@ function mbRender(){
   // status
   const allOk=MB.atoms.length>1&&MB.atoms.every(a=>mbUsed(a)===ELEM[a.el].v);
   const sel=MB.atoms.find(a=>a.id===MB.sel);
-  $('#mbStatus').innerHTML = allOk
-    ? feedbackHTML(true,'Valid structure — every atom has a satisfied valency!')
-    : `<div class="feedback no">Selected: <b>${sel?sel.el:'—'}</b> · used ${sel?mbUsed(sel):0} of ${sel?ELEM[sel.el].v:0} valencies. Fill all atoms to complete the structure.</div>`;
+  if(allOk){
+    const nm=mbName(MB.atoms);
+    $('#mbStatus').innerHTML = feedbackHTML(true,'Valid structure — every atom has a satisfied valency!')
+      + (nm.ok
+        ? `<div class="callout ex" style="margin-top:10px"><b class="t">Name of this molecule</b>
+             <div class="h3" style="margin:4px 0;font-size:1.3rem">${esc(nm.name)}</div>
+             <div class="small">Formula: <b>${esc(nm.formula)}</b>${nm.common?' · also called '+esc(nm.common):''}</div></div>`
+        : `<div class="callout note" style="margin-top:10px"><b class="t">Name</b><div class="small">Valid structure, but no name from the rules this page covers.</div></div>`);
+  } else {
+    $('#mbStatus').innerHTML = `<div class="feedback no">Selected: <b>${sel?sel.el:'—'}</b> · used ${sel?mbUsed(sel):0} of ${sel?ELEM[sel.el].v:0} valencies. Fill all atoms to complete the structure.</div>`;
+  }
   $('#mbSel').textContent=sel?sel.el:'—';
 }
 function vBuilder(){
   mbReset();
   return `<div class="eyebrow">Molecule builder</div>
   <h1 class="h2" style="margin:6px 0 8px">Build a molecule, satisfy every valency</h1>
-  <p class="lead">Click an atom in the canvas to select it, then choose an element and bond type and attach. The app checks carbon's tetravalency (and each atom's valency) live. Try methane, ethane, ethene, ethyne, ethanol and ethanoic acid.</p>
+  <p class="lead">Click an atom in the canvas to select it, then choose an element and bond type and attach. The app checks carbon's tetravalency (and each atom's valency) live, and names the molecule as soon as every valency is satisfied. Try methane, ethane, ethene, ethyne, ethanol and ethanoic acid.</p>
   <div class="builder" style="margin-top:18px">
     <div class="molstage" id="molstage" aria-live="polite"></div>
     <div>
@@ -2443,7 +2761,8 @@ function afterBuilder(){
     MB.atoms.push({id,el:MB.el,parent:parent.id,order:MB.bond}); MB.sel=id; mbRender();
   });
   $('#mbDel')?.addEventListener('click',()=>{const a=MB.atoms.find(x=>x.id===MB.sel); if(!a||a.parent===null){toast('Cannot delete the root carbon');return;}
-    MB.atoms=MB.atoms.filter(x=>x.id!==a.id&&x.parent!==a.id); MB.sel=0; mbRender();});
+    const gone={}; (function mark(id){ gone[id]=1; MB.atoms.forEach(x=>{ if(x.parent===id) mark(x.id); }); })(a.id);
+    MB.atoms=MB.atoms.filter(x=>!gone[x.id]); MB.sel=MB.atoms[0].id; mbRender();});
   $('#mbClear')?.addEventListener('click',()=>{mbReset(); mbRender();});
   $$('[data-target]').forEach(p=>p.onclick=()=>{
     const k=p.dataset.target; mbReset(); MB.atoms=[];
@@ -2453,6 +2772,9 @@ function afterBuilder(){
     else if(k==='ethyne'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:3},{id:2,el:'H',parent:0,order:1},{id:3,el:'H',parent:1,order:1}];}
     else if(k==='ethanol'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:1},{id:2,el:'O',parent:1,order:1},{id:3,el:'H',parent:2,order:1}];[4,5,6].forEach(i=>MB.atoms.push({id:i,el:'H',parent:0,order:1}));[7,8].forEach(i=>MB.atoms.push({id:i,el:'H',parent:1,order:1}));}
     else if(k==='ethanoic'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:1},{id:2,el:'O',parent:1,order:2},{id:3,el:'O',parent:1,order:1},{id:4,el:'H',parent:3,order:1}];[5,6,7].forEach(i=>MB.atoms.push({id:i,el:'H',parent:0,order:1}));}
+    else if(k==='propane'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:1},{id:2,el:'C',parent:1,order:1}];[3,4,5].forEach(i=>MB.atoms.push({id:i,el:'H',parent:0,order:1}));[6,7].forEach(i=>MB.atoms.push({id:i,el:'H',parent:1,order:1}));[8,9,10].forEach(i=>MB.atoms.push({id:i,el:'H',parent:2,order:1}));}
+    else if(k==='propan2ol'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:1},{id:2,el:'C',parent:1,order:1},{id:3,el:'O',parent:1,order:1},{id:4,el:'H',parent:3,order:1}];[5,6,7].forEach(i=>MB.atoms.push({id:i,el:'H',parent:0,order:1}));[8].forEach(i=>MB.atoms.push({id:i,el:'H',parent:1,order:1}));[9,10,11].forEach(i=>MB.atoms.push({id:i,el:'H',parent:2,order:1}));}
+    else if(k==='chloroethane'){MB.atoms=[{id:0,el:'C',parent:null,order:0},{id:1,el:'C',parent:0,order:1},{id:2,el:'Cl',parent:0,order:1}];[3,4].forEach(i=>MB.atoms.push({id:i,el:'H',parent:0,order:1}));[5,6,7].forEach(i=>MB.atoms.push({id:i,el:'H',parent:1,order:1}));}
     MB.sel=0; mbRender(); toast('Loaded '+TARGETS[k].f+' — check the valency counts');
   });
   mbRender();

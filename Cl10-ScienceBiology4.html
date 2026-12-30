@@ -1637,14 +1637,17 @@
       ctx.fill();
 
       /* running proportion */
+      ctx.save();
+      ctx.beginPath(); ctx.rect(xL, yT, xR - xL, yB - yT); ctx.clip();
       ctx.beginPath();
       sim.marks.forEach(function (mk, i3) {
-        var y = Y(mk.prop);
+        var y = Math.max(yT, Math.min(yB, Y(mk.prop)));
         if (i3 === 0) ctx.moveTo(X2(i3), y); else ctx.lineTo(X2(i3), y);
       });
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
       ctx.stroke();
+      ctx.restore();
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '600 11px Inter,sans-serif';
       ctx.textAlign = 'center';
@@ -1695,7 +1698,7 @@
 
       /* ---- the family so far */
       var shown = sim.kids.slice(-70);
-      var sx = 26, sy = 58, r = 9, gap = 8, perRow = 12;
+      var sx = 26, sy = 58, r = 8, gap = 6, perRow = 10;
       ctx.font = '600 11.5px Inter,sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(148,163,184,.95)';
@@ -1750,14 +1753,17 @@
       ctx.closePath();
       ctx.fillStyle = 'rgba(14,165,233,.10)';
       ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.rect(xL, yT, xR - xL, yB - yT); ctx.clip();
       ctx.beginPath();
       sim.kids.forEach(function (k, i3) {
-        var y = Y(k.frac);
+        var y = Math.max(yT, Math.min(yB, Y(k.frac)));
         if (i3 === 0) ctx.moveTo(X(i3), y); else ctx.lineTo(X(i3), y);
       });
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
       ctx.stroke();
+      ctx.restore();
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '600 11px Inter,sans-serif';
       ctx.textAlign = 'center';

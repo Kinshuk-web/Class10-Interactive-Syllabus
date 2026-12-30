@@ -1719,20 +1719,20 @@
           }
         });
       }
-      /* direction arrow */
+      /* direction arrow (bottom wire: the current flows back to the cell) */
       ctx.strokeStyle = '#fbbf24';
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(x1 - 210, yT); ctx.lineTo(x1 - 176, yT); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1 - 150, yB); ctx.lineTo(x1 - 190, yB); ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(x1 - 176, yT);
-      ctx.lineTo(x1 - 184, yT - 5);
-      ctx.lineTo(x1 - 184, yT + 5);
+      ctx.moveTo(x1 - 190, yB);
+      ctx.lineTo(x1 - 181, yB - 5);
+      ctx.lineTo(x1 - 181, yB + 5);
       ctx.closePath();
       ctx.fill();
       ctx.fillStyle = '#fbbf24';
       ctx.font = '600 11px Inter,sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('current', x1 - 172, yT - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText('current', x1 - 150, yB + 18);
     }
   });
 

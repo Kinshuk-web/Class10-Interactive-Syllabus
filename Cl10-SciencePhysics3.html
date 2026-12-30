@@ -1449,7 +1449,9 @@
       ctx.font = '600 11.5px Inter,sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(15,23,42,.85)';
-      ctx.fillText('sun ' + Math.round(el) + '\u00b0 above the horizon', Math.max(8, sx - 30), Math.max(18, sy - 34));
+      ctx.textAlign = 'right';
+      ctx.fillText('sun ' + Math.round(el) + '\u00b0 above the horizon', Math.min(W - 14, sx - 18), Math.max(18, sy - 30));
+      ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(15,23,42,.8)';
       ctx.font = '10.5px ui-monospace,monospace';
       ctx.fillText('path through the air: ' + airmass.toFixed(1) + '\u00d7 the overhead path', 12, gy - 12);
