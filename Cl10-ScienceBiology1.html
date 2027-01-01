@@ -58,10 +58,11 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
   table.mono td, table.mono th { font-variant-numeric: tabular-nums; }
 </style>
 <style id="sx-extra-css">
-.sx-extra{position:relative;margin:34px 0 10px;padding:26px 22px 20px;border:1px dashed rgba(100,116,139,.5);border-radius:20px}
-.sx-extra>.sx-extra-tag{position:absolute;top:-12px;left:18px;display:inline-block;font:800 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:#64748b;color:#fff}
+.sx-extra{position:relative;margin:30px 0 8px;padding:26px 20px 14px;border:1px solid rgba(100,116,139,.5);border-radius:10px;background:rgba(148,163,184,.08);text-align:left}
+.sx-extra>.sx-extra-tag{position:absolute;top:-11px;left:16px;display:inline-block;font:800 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:3px;background:#64748b;color:#fff}
 .sx-extra>h3{margin-top:0}
-.sx-extra>.sx-extra-lab{padding:0}
+.sx-extra .rounded-2xl{border-radius:8px}
+.sx-extra-host{width:100%}
 </style>
 <style id="sx-math-css">
 .m{font-family:Georgia,'Times New Roman',serif;font-style:italic}
@@ -147,7 +148,31 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Start here</span>
     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">How do we know something is alive?</h2>
     <p class="mt-2 text-slate-600 text-sm max-w-2xl mx-auto">Movement is the first thing we notice — but it is <b>not enough</b>. Tap each case below to test the idea.</p>
-  </div>
+  
+<div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">What makes something alive — the maintenance problem</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">A living body is an ordered structure that the world keeps trying to disorder. Staying ordered costs energy and materials every second, and once a body is bigger than a pinhead, diffusion alone can no longer deliver them.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>A corpse and a sleeping person are both perfectly still. Movement, then, is not what we are really looking at — we are looking at <em>maintenance</em>. Every living thing is a highly organised arrangement of molecules, and arrangements of molecules fall apart on their own. Iron rusts, milk curdles, a cut apple browns. A body resists that drift only by continuously repairing itself, and repair means moving molecules: enzymes to the site of damage, raw material to a growing tissue, waste away from a reaction that has just finished.</p>
+
+<p>That is why biologists take <strong>molecular movement</strong> as the real signature of life. It also explains an old argument. Viruses carry the instructions for making more viruses but perform no metabolism of their own — no molecular movement — until they get inside a cell and hijack its machinery. Whether they are "alive" is a question about definitions, not about facts.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Four jobs that never stop</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Because maintenance is needed even when you are asleep, the processes that do it are called <strong>life processes</strong>. They come in fours:</p>
+<ul>
+<li><strong>Nutrition</strong> — get energy and raw material in from outside, as food.</li>
+<li><strong>Respiration</strong> — release that energy by oxidising the food, using oxygen if you have it.</li>
+<li><strong>Transportation</strong> — move food, oxygen and waste between the place they enter, the place they are used, and the place they leave.</li>
+<li><strong>Excretion</strong> — get rid of the by-products, which are not merely useless but often poisonous.</li>
+</ul>
+
+<p>For a bacterium, all four happen across its own surface. Every bit of its cytoplasm is within a micrometre of the outside world, so oxygen and glucose simply diffuse in and carbon dioxide diffuses out. No lungs, no blood, no kidney. The whole body is the exchange surface.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Why growing bigger breaks the trick</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Now double an organism’s length. Its surface area goes up fourfold, but its volume — and therefore the number of cells demanding oxygen — goes up eightfold. The ratio of surface to volume has <em>halved</em>. Grow again and it halves again. This is the whole reason a large animal cannot live like an <em>Amoeba</em>: the demand for exchange grows faster than the surface available to supply it.</p>
+
+<p>The second reason is distance. Diffusion is fast over a micrometre and useless over a metre: the time taken rises as the <em>square</em> of the distance. An oxygen molecule crossing 1 mm of tissue takes a few minutes; crossing 1 m takes years. Your toes are a metre from your lungs, so if you depended on diffusion, the oxygen would arrive long after you had stopped needing it.</p>
+
+<p>Two solutions follow, and every large organism uses both. First, <strong>fold the surface</strong>: villi, alveoli and nephrons are all the same trick — pack an enormous area into a small space so exchange stays fast. Second, <strong>build a transport system</strong> so that distance stops mattering: a pump, pipes and a carrier fluid that covers a metre in seconds. Once food is taken up at one place (the gut) and oxygen at another (the lungs), and every cell needs both, transport is not optional. And once reactions start producing waste at one place, transport must carry that away too. Four systems, one cause.</p>
+</div></div></div></div>
+</div>
 
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
     <button onclick="toggleAns('al1')" class="text-left bg-white rounded-2xl border border-slate-200 shadow p-4 hover:shadow-lg transition-all">
@@ -198,29 +223,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     </div>
   </div>
 
-<div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">What makes something alive — the maintenance problem</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">A living body is an ordered structure that the world keeps trying to disorder. Staying ordered costs energy and materials every second, and once a body is bigger than a pinhead, diffusion alone can no longer deliver them.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>A corpse and a sleeping person are both perfectly still. Movement, then, is not what we are really looking at — we are looking at <em>maintenance</em>. Every living thing is a highly organised arrangement of molecules, and arrangements of molecules fall apart on their own. Iron rusts, milk curdles, a cut apple browns. A body resists that drift only by continuously repairing itself, and repair means moving molecules: enzymes to the site of damage, raw material to a growing tissue, waste away from a reaction that has just finished.</p>
 
-<p>That is why biologists take <strong>molecular movement</strong> as the real signature of life. It also explains an old argument. Viruses carry the instructions for making more viruses but perform no metabolism of their own — no molecular movement — until they get inside a cell and hijack its machinery. Whether they are "alive" is a question about definitions, not about facts.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Four jobs that never stop</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Because maintenance is needed even when you are asleep, the processes that do it are called <strong>life processes</strong>. They come in fours:</p>
-<ul>
-<li><strong>Nutrition</strong> — get energy and raw material in from outside, as food.</li>
-<li><strong>Respiration</strong> — release that energy by oxidising the food, using oxygen if you have it.</li>
-<li><strong>Transportation</strong> — move food, oxygen and waste between the place they enter, the place they are used, and the place they leave.</li>
-<li><strong>Excretion</strong> — get rid of the by-products, which are not merely useless but often poisonous.</li>
-</ul>
-
-<p>For a bacterium, all four happen across its own surface. Every bit of its cytoplasm is within a micrometre of the outside world, so oxygen and glucose simply diffuse in and carbon dioxide diffuses out. No lungs, no blood, no kidney. The whole body is the exchange surface.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Why growing bigger breaks the trick</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Now double an organism’s length. Its surface area goes up fourfold, but its volume — and therefore the number of cells demanding oxygen — goes up eightfold. The ratio of surface to volume has <em>halved</em>. Grow again and it halves again. This is the whole reason a large animal cannot live like an <em>Amoeba</em>: the demand for exchange grows faster than the surface available to supply it.</p>
-
-<p>The second reason is distance. Diffusion is fast over a micrometre and useless over a metre: the time taken rises as the <em>square</em> of the distance. An oxygen molecule crossing 1 mm of tissue takes a few minutes; crossing 1 m takes years. Your toes are a metre from your lungs, so if you depended on diffusion, the oxygen would arrive long after you had stopped needing it.</p>
-
-<p>Two solutions follow, and every large organism uses both. First, <strong>fold the surface</strong>: villi, alveoli and nephrons are all the same trick — pack an enormous area into a small space so exchange stays fast. Second, <strong>build a transport system</strong> so that distance stops mattering: a pump, pipes and a carrier fluid that covers a metre in seconds. Once food is taken up at one place (the gut) and oxygen at another (the lungs), and every cell needs both, transport is not optional. And once reactions start producing waste at one place, transport must carry that away too. Four systems, one cause.</p>
-</div></div></div></div>
 </section>
 
 <!-- ================= 5.1 LIFE PROCESSES ================= -->
@@ -1271,7 +1274,38 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-xs font-bold">Section 5.4</span>
     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Transportation — the delivery network</h2>
     <p class="mt-2 text-slate-600 text-sm max-w-2xl mx-auto">A pump, a network of tubes, and a repair system. Then the same idea — done differently — in plants.</p>
-  </div>
+  
+<div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Transportation in humans — the pump, the pipes and the fluid</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">A four-chambered heart keeps oxygen-rich and oxygen-poor blood permanently apart, and sends each of them through the heart twice per circuit. That separation is what makes a high, steady metabolic rate possible.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Blood is a fluid connective tissue: cells suspended in <strong>plasma</strong>, which is about 55% of its volume and is mostly water with dissolved salts, glucose, amino acids, hormones, urea and carbon dioxide. Plasma carries everything except oxygen — oxygen will not dissolve in sufficient quantity, so it rides on haemoglobin inside red cells. Around 5 L of blood circulate in an adult.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">The heart</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>The heart is a muscular organ about the size of your fist, divided into four chambers by a septum. The upper chambers are <strong>atria</strong> — thin-walled receiving rooms. The lower ones are <strong>ventricles</strong> — thick-walled pumps, because they must push blood into organs against resistance. The left ventricle is the thickest of all: it drives blood around the entire body.</p>
+<p>Follow one drop. Oxygen-poor blood returns from the body into the right atrium, which relaxes to fill and then contracts, pushing it into the right ventricle. The right ventricle contracts and sends it through the pulmonary artery to the lungs. Oxygenated blood returns through the pulmonary veins into the left atrium, which passes it to the left ventricle; the left ventricle contracts and drives it into the aorta and out to every tissue. <strong>Valves</strong> between each atrium and ventricle, and at the two outlets, close as the chambers relax so nothing runs backwards.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Double circulation</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Blood passes through the heart <strong>twice</strong> in one complete circuit: once on the pulmonary loop (heart → lungs → heart) and once on the systemic loop (heart → body → heart). A fish has a two-chambered heart and single circulation; amphibians and most reptiles have three chambers and tolerate some mixing; birds and mammals have four and none.</p>
+<p>Why bother? Because a four-chambered heart delivers fully oxygenated blood to the tissues at full pressure, which supports the high, constant metabolic rate needed to be warm-blooded. Mixing would drop the oxygen content of arterial blood and blunt the whole system.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Pipes and pressure</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p><strong>Arteries</strong> carry blood away from the heart under high pressure, so their walls are thick and elastic. They branch down to <strong>capillaries</strong>, one cell thick, where the actual exchange with tissue happens. Capillaries join into <strong>veins</strong>, which return blood at low pressure and therefore have thin walls and one-way valves to stop backflow.</p>
+<p><strong>Blood pressure</strong> is the force blood exerts on the vessel wall, and it is much higher in arteries. During ventricular contraction it is the <strong>systolic</strong> pressure, about 120 mm Hg; during relaxation it is the <strong>diastolic</strong> pressure, about 80 mm Hg. Written as 120/80. Persistently high pressure — hypertension — narrows arterioles, raises resistance and can rupture an artery.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Lymph</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Not all the fluid that leaks out of capillaries at the arterial end is drawn back at the venous end. The excess, together with escaped plasma proteins and white cells, is collected as <strong>lymph</strong>: colourless, less protein than plasma, no red cells. It drains through lymph vessels that empty into large veins near the neck. Lymph also carries absorbed fat away from the intestine, which is why fats take a different route from sugars.</p>
+</div></div></div></div><div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Transportation in plants — two one-way streets and no pump</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">Plants move water up dead tubes by evaporation, and sugar in any direction through living ones by spending energy. There is no pump because there is nothing that needs to be delivered in a hurry.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>A plant has the same transport problem as an animal — raw material enters at the roots, energy is captured in the leaves, and the two are metres apart — but it solves it with two separate conducting tissues and no heart at all.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Xylem: water and minerals, upwards</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Xylem is made of dead, hollow cells — vessels and tracheids — joined end to end into continuous pipes that run from root to leaf. Water enters because root cells actively pump in ions, which lowers the water potential inside the root, so water follows by osmosis. That inflow pushes a column of water up: this is <strong>root pressure</strong>, and it is strongest at night, when the stomata are shut.</p>
+<p>Root pressure is far too weak to lift water to the top of a tall tree. The main engine is <strong>transpiration pull</strong>. Water evaporating from the moist surfaces inside a leaf creates a suction that pulls on the water in the xylem below. Because water molecules stick to each other (cohesion) and to the walls (adhesion), the whole column is dragged up as one rope, from the top. The plant is drinking through a straw 20 m long. Transpiration also cools the leaf, and it is the unavoidable price of having open stomata for carbon dioxide.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Phloem: sugar, both ways</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>The soluble products of photosynthesis are moved from the leaves — the <em>source</em> — to wherever they are needed or stored: roots, fruits, seeds, growing buds. This is <strong>translocation</strong>, and it happens in <strong>sieve tubes</strong>, helped by adjacent <strong>companion cells</strong>. Sucrose is loaded into the sieve tube using ATP, which raises the solute concentration there, so water follows by osmosis, the pressure rises, and the contents are pushed towards regions of lower pressure. Movement can be upward or downward, because the direction is set by where the sugar is needed — in spring, stored sugar moves <em>up</em> from root to bud.</p>
+
+</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Why no pump?</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+<p>Three reasons, all consequences of the plant’s way of life. Plants do not move, so there is no sudden demand for a burst of energy. Much of a plant is dead tissue — wood — which needs no supply at all. And a plant does not regulate its body temperature, so its energy needs per gram are a small fraction of an animal’s. Slow transport is therefore adequate, and the price of a pump — a heart that must never stop — is not worth paying.</p>
+</div></div></div></div><div class="sx-extra"><span class="sx-extra-tag">Extra · virtual lab</span><section class="sxsim-card rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg" id="sxsim-double-circulation"></section></div>
+</div>
 
   <!-- blood -->
   <div class="grid sm:grid-cols-4 gap-3">
@@ -1590,38 +1624,9 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     </div>
   </div>
 
-<div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Transportation in humans — the pump, the pipes and the fluid</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">A four-chambered heart keeps oxygen-rich and oxygen-poor blood permanently apart, and sends each of them through the heart twice per circuit. That separation is what makes a high, steady metabolic rate possible.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Blood is a fluid connective tissue: cells suspended in <strong>plasma</strong>, which is about 55% of its volume and is mostly water with dissolved salts, glucose, amino acids, hormones, urea and carbon dioxide. Plasma carries everything except oxygen — oxygen will not dissolve in sufficient quantity, so it rides on haemoglobin inside red cells. Around 5 L of blood circulate in an adult.</p>
 
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">The heart</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>The heart is a muscular organ about the size of your fist, divided into four chambers by a septum. The upper chambers are <strong>atria</strong> — thin-walled receiving rooms. The lower ones are <strong>ventricles</strong> — thick-walled pumps, because they must push blood into organs against resistance. The left ventricle is the thickest of all: it drives blood around the entire body.</p>
-<p>Follow one drop. Oxygen-poor blood returns from the body into the right atrium, which relaxes to fill and then contracts, pushing it into the right ventricle. The right ventricle contracts and sends it through the pulmonary artery to the lungs. Oxygenated blood returns through the pulmonary veins into the left atrium, which passes it to the left ventricle; the left ventricle contracts and drives it into the aorta and out to every tissue. <strong>Valves</strong> between each atrium and ventricle, and at the two outlets, close as the chambers relax so nothing runs backwards.</p>
 
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Double circulation</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Blood passes through the heart <strong>twice</strong> in one complete circuit: once on the pulmonary loop (heart → lungs → heart) and once on the systemic loop (heart → body → heart). A fish has a two-chambered heart and single circulation; amphibians and most reptiles have three chambers and tolerate some mixing; birds and mammals have four and none.</p>
-<p>Why bother? Because a four-chambered heart delivers fully oxygenated blood to the tissues at full pressure, which supports the high, constant metabolic rate needed to be warm-blooded. Mixing would drop the oxygen content of arterial blood and blunt the whole system.</p>
 
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Pipes and pressure</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p><strong>Arteries</strong> carry blood away from the heart under high pressure, so their walls are thick and elastic. They branch down to <strong>capillaries</strong>, one cell thick, where the actual exchange with tissue happens. Capillaries join into <strong>veins</strong>, which return blood at low pressure and therefore have thin walls and one-way valves to stop backflow.</p>
-<p><strong>Blood pressure</strong> is the force blood exerts on the vessel wall, and it is much higher in arteries. During ventricular contraction it is the <strong>systolic</strong> pressure, about 120 mm Hg; during relaxation it is the <strong>diastolic</strong> pressure, about 80 mm Hg. Written as 120/80. Persistently high pressure — hypertension — narrows arterioles, raises resistance and can rupture an artery.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Lymph</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Not all the fluid that leaks out of capillaries at the arterial end is drawn back at the venous end. The excess, together with escaped plasma proteins and white cells, is collected as <strong>lymph</strong>: colourless, less protein than plasma, no red cells. It drains through lymph vessels that empty into large veins near the neck. Lymph also carries absorbed fat away from the intestine, which is why fats take a different route from sugars.</p>
-</div></div></div></div>
-<div class="sx-extra"><span class="sx-extra-tag">Extra · beyond the textbook</span><div class="mb-10"><h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Transportation in plants — two one-way streets and no pump</h3><p class="text-slate-600 dark:text-slate-400 mt-2 mb-5 max-w-3xl">Plants move water up dead tubes by evaporation, and sugar in any direction through living ones by spending energy. There is no pump because there is nothing that needs to be delivered in a hurry.</p><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>A plant has the same transport problem as an animal — raw material enters at the roots, energy is captured in the leaves, and the two are metres apart — but it solves it with two separate conducting tissues and no heart at all.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Xylem: water and minerals, upwards</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Xylem is made of dead, hollow cells — vessels and tracheids — joined end to end into continuous pipes that run from root to leaf. Water enters because root cells actively pump in ions, which lowers the water potential inside the root, so water follows by osmosis. That inflow pushes a column of water up: this is <strong>root pressure</strong>, and it is strongest at night, when the stomata are shut.</p>
-<p>Root pressure is far too weak to lift water to the top of a tall tree. The main engine is <strong>transpiration pull</strong>. Water evaporating from the moist surfaces inside a leaf creates a suction that pulls on the water in the xylem below. Because water molecules stick to each other (cohesion) and to the walls (adhesion), the whole column is dragged up as one rope, from the top. The plant is drinking through a straw 20 m long. Transpiration also cools the leaf, and it is the unavoidable price of having open stomata for carbon dioxide.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Phloem: sugar, both ways</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>The soluble products of photosynthesis are moved from the leaves — the <em>source</em> — to wherever they are needed or stored: roots, fruits, seeds, growing buds. This is <strong>translocation</strong>, and it happens in <strong>sieve tubes</strong>, helped by adjacent <strong>companion cells</strong>. Sucrose is loaded into the sieve tube using ATP, which raises the solute concentration there, so water follows by osmosis, the pressure rises, and the contents are pushed towards regions of lower pressure. Movement can be upward or downward, because the direction is set by where the sugar is needed — in spring, stored sugar moves <em>up</em> from root to bud.</p>
-
-</div></div><div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-5 mb-4"><h4 class="font-bold text-slate-900 dark:text-white mb-2">Why no pump?</h4><div class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-<p>Three reasons, all consequences of the plant’s way of life. Plants do not move, so there is no sudden demand for a burst of energy. Much of a plant is dead tissue — wood — which needs no supply at all. And a plant does not regulate its body temperature, so its energy needs per gram are a small fraction of an animal’s. Slow transport is therefore adequate, and the price of a pump — a heart that must never stop — is not worth paying.</p>
-</div></div></div></div>
-<div class="sx-extra"><span class="sx-extra-tag">Extra · virtual lab</span><section class="sxsim-card rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg" id="sxsim-double-circulation"></section></div>
 </section>
 <!-- ================= 5.5 EXCRETION ================= -->
 <section id="excretion" class="scroll-mt-20 max-w-5xl mx-auto px-4 py-12">
